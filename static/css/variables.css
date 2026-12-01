@@ -23,11 +23,15 @@
   --text-label: 0.875rem;  /* 14px */
   --text-small: 0.8125rem; /* 13px */
 
-  /* Spacing (8px grid) */
-  --space-1: 0.5rem;  /* 8px */
-  --space-2: 1rem;    /* 16px */
-  --space-3: 1.5rem;  /* 24px */
-  --space-4: 2rem;    /* 32px */
+  /* Spacing */
+  --space-1: 0.5rem;    /* 8px */
+  --space-2: 0.75rem;   /* 12px */
+  --space-3: 1rem;      /* 16px */
+  --space-4: 1.5rem;    /* 24px */
+  --space-5: 1.75rem;   /* 28px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 2.125rem;  /* 34px */
+  --space-8: 2.25rem;   /* 36px */
 
   /* Shape */
   --radius: 12px;

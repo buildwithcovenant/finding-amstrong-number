@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %} Register {% endblock %}
+
+{% block public_content %}
+<div class="auth-layout">
+    <section class="auth-hero">
+        <p class="eyebrow">Your curiosity belongs here</p>
+        <h1>A little practice. A brighter math mind.</h1>
+        <p class="hero-text">Save your discoveries, revisit your attempts, and turn "what if" into "i get it"</p>
+        <div class="hero-equation">
+            <strong> 153 = 1<sup>3</sup> + 5<sup>3</sup> + 3<sup>3</sup> </strong>
+            <span>Your discovery is just few digits away.</span>
+        </div>
+    </section>
+    <section class="card auth-card">
+        <h2>Create your account</h2>
+        <p class="help-text">Start your own collection of number discoveries.</p>
+        <form method="post" id="registerForm">
+            <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" name="name" placeholder="Jane Doe" required id="full-name">
+                <small class="field-msg" id="nameMsg"></small>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email-address">Email Address</label>
+                    <input type="email" name="email" placeholder="jane@example.com" required>
+                    <small class="field-msg" id="emailMsg"></small>
+                </div>
+                <div class="form-group">
+                    <label for="phone-no">Phone Number</label>
+                    <input type="number" placeholder="+234 1234567890" name="contact">
+                    <small class="field-msg" id="contactMsg"></small>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username">
+                <small class="field-msg" id="usernameMsg"></small>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" name="password" required placeholder="Enter Password">
+                        <button class="toggle-pw" id="togglePw" type="button"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <small class="field-msg" id="passwordMsg"></small>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required>
+                    <small class="field-msg" id="confirmMsg"></small>
+                </div>
+            </div>
+            <div class="strength" id="strengthBar">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <small class="field-msg" id="strengthLabel">Password Strength: </small>
+                <p class="terms">By creating an account, you agree to our Terms &amp; Privacy Policy.</p>
+                <button class="btn btn-primary btn-block">Create account</button>
+        </form>
+        <p class="login-link">Already have an account? <a href="{{ url_for('auth.login') }}">Login <i class="fa-solid fa-arrow-right"></i></a></p>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src=""></script>
+{% endblock %}

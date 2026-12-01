@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ArmstrongLab{% endblock %} | ArmstrongLab</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+{% if session.get('user_id') %}
+    <!-- LOGGED-IN LAYOUT: sidebar + top bar -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+        <a href="{{ url_for('attempts.dashboard') }}" class="logo">ArmstrongLab</a>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('attempts.dashboard') }}" class="{% if request.endpoint == 'attempts.dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('checker.index') }}" class="{% if request.blueprint == 'checker' %}active{% endif %}">Armstrong Checker</a>
+            <a href="{{ url_for('attempts.index') }}" class="{% if request.endpoint == 'attempts.index' %}active{% endif %}">My Attempts</a>
+            <a href="{{ url_for('settings.index') }}" class="{% if request.blueprint == 'settings' %}active{% endif %}">Settings</a>
+            <a href="{{ url_for('main.feedback') }}" class="{% if request.endpoint == 'main.feedback' %}active{% endif %}">Feedback</a>
+            <a href="{{ url_for('main.contact') }}" class="{% if request.endpoint == 'main.contact' %}active{% endif %}">Contact Us</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </nav>
+        </aside>
+
+        <div class="main-area">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+            <span class="welcome">Welcome, {{ session.get('username') }}</span>
+            <div class="avatar">{{ session.get('username', '?')[0]|upper }}</div>
+        </header>
+
+        <main class="content">
+            {% include 'partials/flash.html' %}
+            {% block content %}{% endblock %}
+        </main>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- LOGGED-OUT LAYOUT: top navbar -->
+    <header class="navbar">
+        <a href="{{ url_for('main.home') }}" class="logo">ArmstrongLab</a>
+        <nav class="navbar-links">
+        <a href="{{ url_for('main.home') }}">Home</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Register</a>
+        </nav>
+    </header>
+
+    <main class="content-public">
+        {% include 'partials/flash.html' %}
+        {% block public_content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; Lehman Educational Services</p>
+    </footer>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/base.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
