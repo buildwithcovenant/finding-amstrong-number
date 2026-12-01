@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %} Register {% endblock %}
+
+{% block public_content %}
+
+<div class="auth-layout">
+    <section class="auth-welcome">
+        <p class="eyebrow">welcome back</p>
+        <h1>Good to see you, explorer.</h1>
+        <p class="hero-text">Every number has a story.</p>
+        <p>Let's find the next one.</p>
+        <div class="auth-equation">
+            <strong>3<sup>3</sup> + 7<sup>3</sup> + 1<sup>3</sup> </strong>
+            <p>27 + 343 + 1 = 371</p>
+        </div>
+    </section>
+    <section class="card auth-card">
+        <h2>Login to Lehman Educational Services</h2>
+        <p class="help-text">Pick up where your curiosity left off.</p>
+        <form  class="loginForm">
+            <div class="form-group">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" placeholder="Enter your username">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="login-password" name="login-password" required placeholder="Enter Password">
+                    <button class="toggle-pw" id="togglePw" type="button"><i class="fa-regular fa-eye"></i></button>
+                </div>
+            </div>
+            <div class="login-error">
+                <p>! Username or password is incorrect.</p>
+                <p>Check your details and try again.</p>
+            </div>
+            <button class="btn btn-primary btn-block">Login</button>
+            <p class="login-link">New here? <a href="{{ url_for('auth.register') }}">Create an account <i class="fa-solid fa-arrow-right"></i></a></p>
+        </form>
+    </section>
+</div>
+
+
+{% endblock %}

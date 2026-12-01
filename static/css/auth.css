@@ -4,6 +4,29 @@
     gap: var(--space-3);
 }
 
+.auth-welcome{
+    background: var(--color-primary);
+    border-radius: var(--radius);
+    padding: var(--space-9);
+}
+
+.auth-welcome .eyebrow{
+    color: var(--color-accent);
+}
+
+.auth-welcome h1{
+    color: var(--color-surface);
+}
+
+.auth-welcome p{
+    color: var(--color-bg);
+}
+
+.auth-welcome strong{
+    color: var(--color-accent);
+    font-size: var(--text-title);
+}
+
 .eyebrow{
     font-size: var(--text-small);
     text-transform: uppercase;
@@ -85,6 +108,10 @@
     width: 100%;
 }
 
+.input-wrap input {
+    width: 100%;
+}
+
 .input-wrap .toggle-pw{
     position: absolute;
     right: var(--space-3);
@@ -116,4 +143,17 @@
 
 .login-link a{
     color: var(--color-primary);
+}
+
+.login-error{
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+}
+
+.login-error p:last-child{
+    margin-bottom: 0;
 }
