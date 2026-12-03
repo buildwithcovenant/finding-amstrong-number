@@ -45,6 +45,7 @@
 
     {% else %}
     <!-- LOGGED-OUT LAYOUT: top navbar -->
+    {% block navbar %}
     <header class="navbar">
         <a href="{{ url_for('main.home') }}" class="logo">A<sup>3</sup> Lehman Educational Services</a>
             <nav class="navbar-links">
@@ -58,17 +59,20 @@
                 {% endif %}
     </nav>
     </header>
+    {% endblock %}
 
     <main class="content-public">
         {% include 'partials/flash.html' %}
         {% block public_content %}{% endblock %}
     </main>
 
-    <footer class="footer">
-        <p>&copy; Lehman Educational Services</p>
-    </footer>
+    
 {% endif %}
-
+    {% block footer %}
+        <footer class="footer">
+            <p>&copy; Lehman Educational Services</p>
+        </footer>
+    {% endblock %}
 <script src="{{ url_for('static', filename='js/base.js') }}"></script>
 {% block extra_js %}{% endblock %}
 </body>
