@@ -43,8 +43,33 @@ class RegisterForm(FlaskForm):
             raise ValidationError("This username is already taken.")
 
     def validate_email(self, field):
+        field.data = field.data.strip().lower()
         conn = get_db()
-        row = conn.execute("SELECT id FROM users WHERE email = ?", (field.data.lower(),)).fetchone()
-        conn.close()
+        try:
+            row = conn.execute(
+                "SELECT id FROM users WHERE lower(email) = ?",
+                (field.data,),
+            ).fetchone()
+        finally:
+            conn.close()
         if row:
             raise ValidationError("An account with this email already exists.")
+
+
+class ForgotPasswordForm(FlaskForm):
+    email = StringField("Email address", validators=[
+        DataRequired(message="Please enter your email address."),
+        Email(message="Enter a valid email address."),
+    ])
+
+
+class ResetPasswordForm(FlaskForm):
+    password = PasswordField("New password", validators=[
+        DataRequired(message="Please create a password."),
+        Length(min=8, message="Password must be at least 8 characters long."),
+    ])
+
+    confirm_password = PasswordField("Confirm new password", validators=[
+        DataRequired(message="Please confirm your password."),
+        EqualTo("password", message="Passwords do not match."),
+    ])

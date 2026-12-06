@@ -36,7 +36,9 @@
                 <div class="form-group">
                     <label for="email-address">Email Address</label>
                     <input type="email" id="email-address" name="email" placeholder="jane@example.com" required>
-                    <small class="field-msg" id="emailMsg"></small>
+                    <small class="field-msg" id="emailMsg">
+                        {% for error in form.email.errors %}{{ error }}{% endfor %}
+                    </small>
                 </div>
                 <div class="form-group">
                     <label for="phone-no">Phone Number</label>
@@ -77,4 +79,5 @@
 {% endblock %}
 
 {% block extra_js %}
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
 {% endblock %}

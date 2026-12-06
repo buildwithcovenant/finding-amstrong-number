@@ -1,3 +1,4 @@
+from dotenv import load_dotenv
 from flask import Flask
 from db import init_db
 
@@ -6,6 +7,8 @@ from checker import checker_bp
 from main import main_bp
 from attempts import attempts_bp
 from settings import settings_bp
+
+load_dotenv()
 
 app = Flask(__name__)
 

@@ -139,6 +139,36 @@
     background: none;
 }
 
+.strength{
+    display: flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-1);
+}
+
+.strength span{
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-border);
+}
+
+.strength span.is-active{
+    background: var(--color-primary);
+}
+
+.strength[data-strength="1"] span.is-active{
+    background: var(--color-error);
+}
+
+.strength[data-strength="2"] span.is-active{
+    background: var(--color-accent);
+}
+
+.strength[data-strength="3"] span.is-active,
+.strength[data-strength="4"] span.is-active{
+    background: var(--color-success);
+}
+
 .terms{
     color: var(--color-text-muted);
     font-size: var(--text-small);
@@ -160,6 +190,32 @@
 
 .login-link a{
     color: var(--color-primary);
+}
+
+.forgot-password-link{
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--color-primary);
+    font-size: var(--text-small);
+    text-align: right;
+}
+
+.password-reset-card{
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.login-success{
+    background: color-mix(in srgb, var(--color-success) 10%, transparent);
+    border: 1px solid var(--color-success);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    margin-bottom: var(--space-5);
+}
+
+.login-success p:last-child{
+    margin-bottom: 0;
 }
 
 .login-error{
