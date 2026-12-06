@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %} Amstrong Number Checker {% endblock %}
+
+{% block breadcrumb %} Workspace / Checker {% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checker.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="checker-group">
+    <div class="checker-header">
+        <h2>Number Checker</h2>
+        <p>One number or a whole range. Explore, then see why it works.</p>
+    </div>
+    <div class="armstrong-checker-cards">
+        <div class="card range-checker-card">
+            <h3>Find in Range</h3>
+            <p>Discover every match between two numbers.</p>
+            <form action="" id="range-number-checker-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="min">Min</label>
+                        <input type="number" name="min" id="min" placeholder="100" min="0" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="max">Max</label>
+                        <input type="number" name="max" id="max" placeholder="1000" min="0" step="1" required>
+                    </div>
+                </div>
+                <div class="checker-actions">
+                    <button type="submit" class="btn btn-primary">Find</button>
+                    <button type="reset" class="btn checker-clear">Clear</button>
+                </div>
+                <p id="range-error-message" role="alert" aria-live="polite"></p>
+                <hr>
+                <div class="results">
+                    <div>
+                        <h4>Your discoveries</h4>
+                        <p>Total: <span class="total-count">0</span></p>
+                    </div>
+                    <ul class="result-list" aria-live="polite"></ul>
+                </div>
+            </form>
+        </div>
+        <div>
+            <div class="card single-checker-card">
+                <h3>Check a Number</h3>
+                <p>Test an idea. We’ll show you the calculation.</p>
+                <form action="" id="single-number-checker">
+                    <div class="form-group">
+                        <label for="single-number">Number</label>
+                        <input type="number" name="single-number" id="single-number" placeholder="153" min="0" step="1" required>
+                    </div>
+                    <div class="checker-actions">
+                        <button type="submit" class="btn btn-primary">Check</button>
+                        <button type="reset" class="btn checker-clear">Clear</button>
+                    </div>
+                    <hr>
+                    <div class="armstrong-result">
+                        <h4 class="armstrong-result__heading">
+                            <span id="armstrong-number-success" class="armstrong-result__status"></span>
+                        </h4>
+                        <p class="armstrong-result__description" id="armstrong-number-description">
+                            <span id="armstrong-number-display" class="armstrong-result__value"></span> has 
+                            <span id="armstrong-number-digits" class="armstrong-result__digits">3</span> digits so each digit is raised to the power of 
+                            <span id="armstrong-number-power" class="armstrong-result__power">3</span>
+                        </p>
+                        <p id="armstrong-number-formula" class="armstrong-result__formula">
+                            1<sup>3</sup> + 5<sup>3</sup> + 3<sup>3</sup> = 153
+                        </p>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{{ url_for('static', filename='js/checker.js') }}"></script>
+{% endblock %}

@@ -8,6 +8,7 @@ from attempts import attempts_bp
 from settings import settings_bp
 
 app = Flask(__name__)
+
 app.secret_key = "2eac1c3db2332edc5c58cd0e7fb8503ab12d80637ff4f5262fe95e809a1a88d9"
 
 app.register_blueprint(main_bp)

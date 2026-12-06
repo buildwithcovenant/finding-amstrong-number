@@ -4,21 +4,29 @@
     gap: var(--space-3);
 }
 
-.auth-welcome{
-    background: var(--color-primary);
-    border-radius: var(--radius);
-    padding: var(--space-9);
+.auth-layout > *{
+    min-width: 0;
 }
 
-.auth-welcome .eyebrow{
+.auth-welcome,
+.auth-hero{
+    background: var(--color-primary);
+    border-radius: var(--radius);
+    padding: var(--space-10);
+}
+
+.auth-welcome .eyebrow,
+.auth-hero .eyebrow{
     color: var(--color-accent);
 }
 
-.auth-welcome h1{
+.auth-welcome h1,
+.auth-hero h1{
     color: var(--color-surface);
 }
 
-.auth-welcome p{
+.auth-welcome p,
+.auth-hero p{
     color: var(--color-bg);
 }
 
@@ -40,19 +48,22 @@
     font-weight: 400;
 }
 
-.hero-equation{
+.hero-equation,
+.auth-equation{
     background: var(--color-primary);
     color: var(--color-surface);
-    padding: var(--space-5);
+    padding: var(--space-6);
     border-radius: var(--radius);
 }
 
-.hero-equation strong{
+.hero-equation strong,
+.auth-equation strong{
     display: block;
     font-size: 30px;
 }
 
-.hero-equation span{
+.hero-equation span,
+.auth-equation span{
     color: var(--color-bg);
     font-weight: 400;
 }
@@ -60,7 +71,7 @@
 .card{
     background: var(--color-surface);
     border-radius: var(--radius);
-    padding: var(--space-5) var(--space-8);
+    padding: var(--space-6) var(--space-9);
     border: 1px solid var(--color-border);
 }
 
@@ -76,7 +87,7 @@
 .form-group{
     display: flex;
     flex-direction: column;
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
 }
 
 .form-group label{
@@ -86,6 +97,7 @@
 }
 
 .form-group input{
+    width: 100%;
     background: var(--color-surface);
     outline: none;
     border: 1px solid var(--color-border);
@@ -101,6 +113,11 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
+}
+
+.form-row > .form-group{
+    flex: 1;
+    min-width: 0;
 }
 
 .input-wrap{
@@ -151,7 +168,7 @@
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius);
     color: var(--color-text);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
 }
 
 .login-error p:last-child{
@@ -174,7 +191,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-5);
     justify-content: center;
 }
 
@@ -201,5 +218,22 @@
 .footer-text{
     text-align: center;
     color: var(--color-text-muted);
-    margin-top: var(--space-6);
+    margin-top: var(--space-7);
+}
+
+@media (max-width: 768px) {
+    .auth-layout{
+        grid-template-columns: 1fr;
+    }
+
+    .auth-welcome,
+    .auth-hero,
+    .card{
+        padding: var(--space-5);
+    }
+
+    .form-row{
+        flex-direction: column;
+        align-items: stretch;
+    }
 }

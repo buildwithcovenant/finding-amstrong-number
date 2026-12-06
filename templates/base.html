@@ -14,50 +14,77 @@
 <body>
 
 {% if session.get('user_id') %}
-    <!-- LOGGED-IN LAYOUT: sidebar + top bar -->
+    <!-- LOGGED-IN LAYOUT: sidebar + header -->
     <div class="app-layout">
+
+        <!-- REUSABLE: sidebar (links + small reminder) -->
         <aside class="sidebar" id="sidebar">
-        <a href="{{ url_for('attempts.dashboard') }}" class="logo">ArmstrongLab</a>
-        <nav class="sidebar-nav">
-            <a href="{{ url_for('attempts.dashboard') }}" class="{% if request.endpoint == 'attempts.dashboard' %}active{% endif %}">Dashboard</a>
-            <a href="{{ url_for('checker.index') }}" class="{% if request.blueprint == 'checker' %}active{% endif %}">Armstrong Checker</a>
-            <a href="{{ url_for('attempts.index') }}" class="{% if request.endpoint == 'attempts.index' %}active{% endif %}">My Attempts</a>
-            <a href="{{ url_for('settings.index') }}" class="{% if request.blueprint == 'settings' %}active{% endif %}">Settings</a>
-            <a href="{{ url_for('main.feedback') }}" class="{% if request.endpoint == 'main.feedback' %}active{% endif %}">Feedback</a>
-            <a href="{{ url_for('main.contact') }}" class="{% if request.endpoint == 'main.contact' %}active{% endif %}">Contact Us</a>
-            <a href="{{ url_for('auth.logout') }}">Logout</a>
-        </nav>
+            <a href="{{ url_for('attempts.dashboard') }}" class="logo">A<sup>3</sup> Lehman Educational Services</a>
+            <p class="eyebrow">Your workspace</p>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('attempts.dashboard') }}" class="{% if request.endpoint == 'attempts.dashboard' %}active{% endif %}">
+                    <i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+                <a href="{{ url_for('checker.index') }}" class="{% if request.blueprint == 'checker' %}active{% endif %}">
+                    <i class="fa-solid fa-calculator"></i> Checker</a>
+                <a href="{{ url_for('attempts.index') }}" class="{% if request.endpoint == 'attempts.index' %}active{% endif %}">
+                    <i class="fa-solid fa-clock-rotate-left"></i> My Attempts</a>
+                <a href="{{ url_for('settings.index') }}" class="{% if request.blueprint == 'settings' %}active{% endif %}">
+                    <i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="{{ url_for('main.feedback') }}" class="{% if request.endpoint == 'main.feedback' %}active{% endif %}">
+                    <i class="fa-solid fa-comment-dots"></i> Feedback</a>
+                <a href="{{ url_for('main.contact') }}" class="{% if request.endpoint == 'main.contact' %}active{% endif %}">
+                    <i class="fa-solid fa-envelope"></i> Contact</a>
+                <a href="{{ url_for('auth.logout') }}" class="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </nav>
+
+            <div class="sidebar-note">
+                <small>A small reminder</small>
+                <p>Stay curious. Try a new number every day.</p>
+            </div>
         </aside>
 
         <div class="main-area">
-        <header class="topbar">
-            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
-            <span class="welcome">Welcome, {{ session.get('username') }}</span>
-            <div class="avatar">{{ session.get('username', '?')[0]|upper }}</div>
-        </header>
 
-        <main class="content">
-            {% include 'partials/flash.html' %}
-            {% block content %}{% endblock %}
-        </main>
+            <!-- REUSABLE: header (breadcrumb left, user right) -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+                    <span class="breadcrumb">{% block breadcrumb %}Workspace{% endblock %}</span>
+                </div>
+
+                <div class="user-chip">
+                    <i class="fa-solid fa-user user-icon"></i>
+                    <div class="user-info">
+                        <strong>{{ session.get('name') or session.get('username') }}</strong>
+                        <small>@{{ session.get('username') }}</small>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                {% include 'partials/flash.html' %}
+                {% block content %}{% endblock %}
+            </main>
         </div>
     </div>
 
-    {% else %}
+{% else %}
     <!-- LOGGED-OUT LAYOUT: top navbar -->
     {% block navbar %}
     <header class="navbar">
         <a href="{{ url_for('main.home') }}" class="logo">A<sup>3</sup> Lehman Educational Services</a>
-            <nav class="navbar-links">
-                <a href="{{ url_for('main.home') }}">Home</a>
-                {% if request.endpoint != 'auth.login' %}
-                    <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Login</a>
-                {% endif %}
+        <nav class="navbar-links">
+            <a href="{{ url_for('main.home') }}">Home</a>
+            {% if request.endpoint != 'auth.login' %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Login</a>
+            {% endif %}
 
-                {% if request.endpoint != 'auth.register' %}
-                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Register</a>
-                {% endif %}
-    </nav>
+            {% if request.endpoint != 'auth.register' %}
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Register</a>
+            {% endif %}
+        </nav>
     </header>
     {% endblock %}
 
@@ -66,13 +93,13 @@
         {% block public_content %}{% endblock %}
     </main>
 
-    
-{% endif %}
     {% block footer %}
         <footer class="footer">
             <p>&copy; Lehman Educational Services</p>
         </footer>
     {% endblock %}
+{% endif %}
+
 <script src="{{ url_for('static', filename='js/base.js') }}"></script>
 {% block extra_js %}{% endblock %}
 </body>

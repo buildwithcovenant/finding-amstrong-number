@@ -18,6 +18,15 @@
         <p class="help-text">Start your own collection of number discoveries.</p>
         <form method="post" id="registerForm">
             {{ form.hidden_tag() }}
+            {% if form.errors %}
+                <div class="login-error" role="alert">
+                    {% for errors in form.errors.values() %}
+                        {% for error in errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            {% endif %}
             <div class="form-group">
                 <label for="full-name">Full Name</label>
                 <input type="text" name="name" placeholder="Jane Doe" required id="full-name">
@@ -31,13 +40,13 @@
                 </div>
                 <div class="form-group">
                     <label for="phone-no">Phone Number</label>
-                    <input type="text" id="phone-no" placeholder="+234 1234567890" name="contact">
+                    <input type="text" id="phone-no" placeholder="+234 1234567890" name="contact" required>
                     <small class="field-msg" id="contactMsg"></small>
                 </div>
             </div>
             <div class="form-group">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username">
+                <input type="text" id="username" name="username" required>
                 <small class="field-msg" id="usernameMsg"></small>
             </div>
             <div class="form-row">

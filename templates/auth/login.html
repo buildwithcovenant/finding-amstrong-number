@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %} Register {% endblock %}
+{% block title %} Login {% endblock %}
 
 {% block public_content %}
 
@@ -18,22 +18,21 @@
     <section class="card auth-card">
         <h2>Login to Lehman Educational Services</h2>
         <p class="help-text">Pick up where your curiosity left off.</p>
-        <form  class="loginForm">
+        <form class="loginForm" method="post" action="{{ url_for('auth.login') }}">
             <div class="form-group">
                 <label for="login-username">Username</label>
-                <input type="text" id="login-username" placeholder="Enter your username">
+                <input type="text" id="login-username" name="username" value="{{ username }}" placeholder="Enter your username" required>
             </div>
             <div class="form-group">
                 <label for="login-password">Password</label>
                 <div class="input-wrap">
-                    <input type="password" id="login-password" name="login-password" required placeholder="Enter Password">
+                    <input type="password" id="login-password" name="password" required placeholder="Enter Password">
                     <button class="toggle-pw" id="togglePw" type="button"><i class="fa-regular fa-eye"></i></button>
                 </div>
             </div>
-            <div class="login-error">
-                <p>! Username or password is incorrect.</p>
-                <p>Check your details and try again.</p>
-            </div>
+            {% if error %}
+                <div class="login-error" role="alert"><p>{{ error }}</p></div>
+            {% endif %}
             <button class="btn btn-primary btn-block">Login</button>
             <p class="login-link">New here? <a href="{{ url_for('auth.register') }}">Create an account <i class="fa-solid fa-arrow-right"></i></a></p>
         </form>

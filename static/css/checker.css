@@ -1,0 +1,132 @@
+.checker-group{
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.armstrong-checker-cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-5);
+}
+
+.form-row > .form-group{
+    flex: 1;
+    min-width: 0;
+}
+
+.form-row input{
+    width: 100%;
+}
+
+.checker-actions{
+    display: flex;
+    gap: var(--space-3);
+}
+
+.checker-actions .btn{
+    flex: 1;
+    font-family: var(--font-body);
+    height: 44px;
+    min-width: 0;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius);
+}
+
+.checker-actions .btn-primary{
+    flex: 1;
+}
+
+.checker-actions .checker-clear{
+    flex: 0 0 25%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+}
+
+#range-error-message{
+    color: var(--color-error);
+}
+
+.results div:first-child{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.results div:first-child h3{
+    margin: 0;
+    font-size: var(--text-heading);
+    color: var(--color-text);
+}
+
+.results div:first-child p{
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+}
+
+.result-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.result-item{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    font-weight:600;
+}
+
+.armstrong-result{
+    background: var(--color-bg);
+    padding: var(--space-4) var(--space-3);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+    display: none;
+    overflow-wrap: anywhere;
+}
+
+.armstrong-result h4{
+    color: var(--color-success);
+    font-size: var(--text-body);
+}
+
+.armstrong-result p{
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+}
+
+.armstrong-result p:last-child{
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .checker-group{
+        padding: var(--space-3);
+    }
+
+    .armstrong-checker-cards{
+        grid-template-columns: 1fr;
+    }
+
+    .checker-actions .btn{
+        padding: 0 var(--space-2);
+    }
+
+    .checker-actions .checker-clear{
+        flex: 1;
+    }
+}
