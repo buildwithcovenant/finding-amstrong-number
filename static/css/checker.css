@@ -94,7 +94,6 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     border: 1px solid var(--color-border);
-    display: none;
     overflow-wrap: anywhere;
 }
 
