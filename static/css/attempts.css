@@ -1,0 +1,441 @@
+/* ==========================================================================
+     Breakpoints
+     Desktop : 769px and up
+     Tablet  : 481px to 768px
+     Mobile  : 480px and below
+   ========================================================================== */
+
+.att {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-10) 48px 56px;
+}
+
+.att-sr-only {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+/* ---------- Intro ---------- */
+.att-intro {
+    margin-bottom: var(--space-1);
+}
+
+.att-title {
+    font-size: var(--text-title);
+    margin: 0 0 var(--space-1);
+}
+
+.att-subtitle {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* ---------- Summary figures ---------- */
+.att-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.att-stat,
+.att-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.att-stat {
+    min-height: 144px;
+    padding: var(--space-5);
+}
+
+.att-stat__label {
+    color: var(--color-text-muted);
+    font-size: var(--text-label);
+    margin: 0 0 var(--space-3);
+}
+
+.att-stat__value {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* ---------- Activity card ---------- */
+.att-card {
+    margin-top: var(--space-3);
+    overflow: hidden;
+}
+
+
+.att-scroll {
+    overflow-x: auto;
+}
+
+.att-card__inner {
+    min-width: 1000px;
+    padding: var(--space-5);
+}
+
+.att-head {
+    align-items: center;
+    display: flex;
+    gap: var(--space-3);
+    justify-content: space-between;
+}
+
+.att-card__title {
+    font-size: var(--text-heading);
+    margin: 0;
+}
+
+/* Filter */
+.att-filter {
+    flex: 0 0 198px;
+}
+
+.att-filter select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--color-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%230E2F2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right var(--space-4) center;
+    background-repeat: no-repeat;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-primary);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: var(--text-label);
+    font-weight: 600;
+    height: 48px;
+    padding: 0 var(--space-9) 0 var(--space-4);
+    text-align: center;
+    text-align-last: center;
+    width: 100%;
+}
+
+.att-filter__apply {
+    background: var(--color-primary);
+    border-radius: var(--radius);
+    color: var(--color-surface);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: var(--text-label);
+    font-weight: 600;
+    height: 40px;
+    margin-top: var(--space-1);
+    padding: 0 var(--space-5);
+    width: 100%;
+}
+
+/* ---------- Table ---------- */
+.att-table {
+    border-collapse: collapse;
+    margin-top: var(--space-5);
+    table-layout: fixed;
+    width: 100%;
+}
+
+.att-table th,
+.att-table td {
+    font-size: var(--text-label);
+    padding: 20px 0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.att-table thead th {
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-family: var(--font-heading);
+    font-size: var(--text-small);
+    font-weight: 600;
+    padding: 0 0 var(--space-3);
+}
+
+.att-table tbody th {
+    color: var(--color-text);
+    font-weight: 400;
+}
+
+.att-table tbody tr+tr th,
+.att-table tbody tr+tr td {
+    border-top: 1px solid var(--color-border);
+}
+
+.att-table tbody tr:first-child th,
+.att-table tbody tr:first-child td {
+    padding-top: 20px;
+}
+
+.att-table thead th:nth-child(1) {
+    width: 76px;
+}
+
+.att-table thead th:nth-child(2) {
+    width: 160px;
+}
+
+.att-table thead th:nth-child(3) {
+    width: 260px;
+}
+
+.att-table thead th:nth-child(4) {
+    width: 300px;
+}
+
+/* ---------- Footer: count + pager ---------- */
+.att-foot {
+    align-items: center;
+    display: flex;
+    gap: var(--space-3);
+    justify-content: space-between;
+    margin-top: var(--space-5);
+}
+
+.att-foot__count {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    margin: 0;
+}
+
+.att-pager {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.att-pager__step,
+.att-pager__num,
+.att-pager__gap {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: var(--text-small);
+    font-weight: 600;
+}
+
+.att-pager__step {
+    padding: 0 var(--space-1);
+}
+
+.att-pager__step--off {
+    color: var(--color-text-muted);
+    opacity: 0.6;
+}
+
+.att-pager__num {
+    align-items: center;
+    border-radius: 8px;
+    display: inline-flex;
+    height: 28px;
+    justify-content: center;
+    min-width: 28px;
+    padding: 0 6px;
+}
+
+.att-pager__num--current {
+    background: var(--color-accent);
+}
+
+.att-pager a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Empty state ---------- */
+.att-empty {
+    color: var(--color-text-muted);
+    margin: var(--space-7) 0 var(--space-3);
+}
+
+.att-empty a {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-left: var(--space-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Scroll hint  ---------- */
+.att-hint {
+    color: var(--color-text-muted);
+    display: none;
+    font-size: var(--text-small);
+    margin: 0;
+}
+
+@media (max-width: 1350px) {
+    .att-hint {
+        display: block;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .att {
+        padding: var(--space-7) var(--space-7) var(--space-10);
+    }
+
+    .att-stat {
+        padding: var(--space-5) var(--space-5);
+    }
+
+    .att-stat__value {
+        font-size: 2.25rem;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+
+    .topbar {
+        background: transparent;
+        border-bottom: 0;
+    }
+
+    .breadcrumb,
+    .user-chip {
+        display: none;
+    }
+
+    .topbar-left::after {
+        color: var(--color-primary);
+        content: "A³ Lehman Education";
+        font-family: var(--font-heading);
+        font-size: var(--text-body);
+        font-weight: 600;
+    }
+
+
+    .att {
+        padding: var(--space-3) var(--space-4) var(--space-7);
+    }
+
+    .att-title {
+        font-size: 1.75rem;
+    }
+
+    .att-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .att-stat {
+        min-height: 0;
+        padding: var(--space-4);
+    }
+
+    .att-stat__label {
+        margin-bottom: var(--space-2);
+    }
+
+    .att-stat__value {
+        font-size: 2rem;
+    }
+
+    .att-hint {
+        display: none;
+    }
+
+
+    .att-card {
+        margin-top: 0;
+    }
+
+    .att-card__inner {
+        min-width: 0;
+        padding: var(--space-4);
+    }
+
+    .att-head {
+        align-items: stretch;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .att-filter {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+
+    .att-table,
+    .att-table tbody,
+    .att-table tr,
+    .att-table th,
+    .att-table td {
+        display: block;
+        width: auto;
+    }
+
+    .att-table {
+        margin-top: var(--space-4);
+    }
+
+
+    .att-table thead {
+        border: 0;
+        clip: rect(0 0 0 0);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
+
+    .att-table tbody tr {
+        background: var(--color-bg);
+        border-radius: var(--radius);
+        padding: var(--space-3);
+    }
+
+    .att-table tbody tr+tr {
+        margin-top: var(--space-3);
+    }
+
+    .att-table tbody th,
+    .att-table tbody td,
+    .att-table tbody tr+tr th,
+    .att-table tbody tr+tr td,
+    .att-table tbody tr:first-child th,
+    .att-table tbody tr:first-child td {
+        border-top: 0;
+        padding: 6px 0;
+    }
+
+    .att-table tbody th::before,
+    .att-table tbody td::before {
+        content: attr(data-label) ": ";
+    }
+
+    .att-foot {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+    }
+
+    .att-pager {
+        gap: var(--space-1);
+    }
+
+    .att-pager__step {
+        padding: 0;
+    }
+}

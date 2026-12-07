@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block breadcrumb %}Workspace / Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dash">
+
+    <header class="dash-intro">
+        <h1 class="dash-title">Your learning notebook</h1>
+        <p class="dash-subtitle">A little practice goes a long way. Ready for your next discovery?</p>
+    </header>
+
+    <!-- Welcome banner -->
+    <section class="dash-hero" aria-labelledby="dash-hero-title">
+        <h2 class="dash-hero__title" id="dash-hero-title">Hello, {{ session.get('username') }}. Let’s think in digits.
+        </h2>
+        <p class="dash-hero__number" aria-hidden="true">153</p>
+        <p class="dash-hero__text">Find a pattern, test an idea, and see the math unfold.</p>
+        <a href="{{ url_for('checker.index') }}" class="dash-hero__action">Open the checker <span
+                aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <!-- Summary figures -->
+    <section class="dash-stats" aria-label="Your activity so far">
+        <article class="dash-stat">
+            <p class="dash-stat__label">Total attempts</p>
+            <p class="dash-stat__value">{{ stats.total }}</p>
+            <p class="dash-stat__note">Your curiosity in action</p>
+        </article>
+
+        <article class="dash-stat">
+            <p class="dash-stat__label">Armstrong matches</p>
+            <p class="dash-stat__value">{{ stats.matches }}</p>
+            <p class="dash-stat__note">Patterns you discovered</p>
+        </article>
+
+        <article class="dash-stat">
+            <p class="dash-stat__label">Range searches</p>
+            <p class="dash-stat__value">{{ stats.ranges }}</p>
+            <p class="dash-stat__note">Beyond a single number</p>
+        </article>
+    </section>
+
+    <div class="dash-lower">
+
+        <!-- Latest discoveries -->
+        <section class="dash-card dash-discoveries" aria-labelledby="dash-discoveries-title">
+            <h2 class="dash-card__title" id="dash-discoveries-title">Your latest discoveries</h2>
+
+            {% if discoveries %}
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Number</th>
+                        <th scope="col">Calculation</th>
+                        <th scope="col">Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in discoveries %}
+                    <tr>
+                        <th scope="row">{{ d.number }}</th>
+                        <td>{{ d.calculation }}</td>
+                        <td>{% if d.is_match %}Match <i class="fa-solid fa-check" aria-hidden="true"></i>{% else %}Not a
+                            match{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="dash-empty">
+                No discoveries yet. <a href="{{ url_for('checker.index') }}">Check your first number</a> and it will
+                show up here.
+            </p>
+            {% endif %}
+        </section>
+
+        <!-- Did you know -->
+        <aside class="dash-card dash-fact" aria-labelledby="dash-fact-title">
+            <p class="dash-fact__label">Did you know?</p>
+            <h2 class="dash-fact__title" id="dash-fact-title">More digits.<br>A different power.</h2>
+            <p class="dash-fact__text">
+                1634 uses fourth powers:<br>
+                1<sup>4</sup> + 6<sup>4</sup> + 3<sup>4</sup> + 4<sup>4</sup> = 1634
+            </p>
+            <a href="{{ url_for('checker.index') }}" class="dash-fact__link">Try a four-digit number <span
+                    aria-hidden="true">&rarr;</span></a>
+        </aside>
+
+    </div>
+</div>
+{% endblock %}

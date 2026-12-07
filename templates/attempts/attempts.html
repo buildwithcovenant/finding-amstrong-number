@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}My Attempts{% endblock %}
+
+{% block breadcrumb %}Workspace / My Attempts{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/attempts.css') }}">
+{% endblock %}
+
+{% block content %}
+{#
+Variables supplied by attempts.index():
+stats {total, matches, ranges}
+data {attempts, total, page, pages, first, last}
+attempt_type 'single', 'range' or None
+page_items page numbers to show, None marks an ellipsis
+#}
+<div class="att">
+
+    <header class="att-intro">
+        <h1 class="att-title">My attempts</h1>
+        <p class="att-subtitle">Every attempt is a step toward understanding.</p>
+    </header>
+
+    <!-- Summary figures -->
+    <section class="att-stats" aria-label="Your totals">
+        <article class="att-stat">
+            <p class="att-stat__label">Total attempts</p>
+            <p class="att-stat__value">{{ stats.total }}</p>
+        </article>
+
+        <article class="att-stat">
+            <p class="att-stat__label">Armstrong matches</p>
+            <p class="att-stat__value">{{ stats.matches }}</p>
+        </article>
+
+        <article class="att-stat">
+            <p class="att-stat__label">Range searches</p>
+            <p class="att-stat__value">{{ stats.ranges }}</p>
+        </article>
+    </section>
+
+    <!-- Activity -->
+    <section class="att-card" aria-labelledby="att-activity-title">
+        <div class="att-scroll" tabindex="0" role="region"
+            aria-label="Your activity. Scroll sideways to see every column.">
+            <div class="att-card__inner">
+
+                <div class="att-head">
+                    <h2 class="att-card__title" id="att-activity-title">Your activity</h2>
+
+                    <form class="att-filter" method="get" action="{{ url_for('attempts.index') }}">
+                        <label class="att-sr-only" for="att-type">Filter by type</label>
+                        <select name="type" id="att-type">
+                            <option value="" {% if not attempt_type %}selected{% endif %}>All types</option>
+                            <option value="single" {% if attempt_type=='single' %}selected{% endif %}>Single number
+                            </option>
+                            <option value="range" {% if attempt_type=='range' %}selected{% endif %}>Range</option>
+                        </select>
+                        <noscript><button type="submit" class="att-filter__apply">Apply</button></noscript>
+                    </form>
+                </div>
+
+                {% if data.attempts %}
+                <table class="att-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Input</th>
+                            <th scope="col">Result</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in data.attempts %}
+                        <tr>
+                            <th scope="row" data-label="#">{{ a.seq }}</th>
+                            <td data-label="Type">{{ a.type_label }}</td>
+                            <td data-label="Input">{{ a.input_text }}</td>
+                            <td data-label="Result">{{ a.result_text }}</td>
+                            <td data-label="Date">
+                                <time{% if a.iso %} datetime="{{ a.iso }}" {% endif %}>{{ a.when_text }}</time>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="att-foot">
+                    <p class="att-foot__count">Showing {{ data.first }}{% if data.last != data.first %}&ndash;{{
+                        data.last }}{% endif %} of {{ data.total }} attempt{{ '' if data.total == 1 else 's' }}</p>
+
+                    {% if data.pages > 1 %}
+                    <nav class="att-pager" aria-label="Pages of attempts">
+                        {% if data.page > 1 %}
+                        <a class="att-pager__step"
+                            href="{{ url_for('attempts.index', page=data.page - 1, type=attempt_type) }}"
+                            rel="prev"><span aria-hidden="true">&larr;</span> Previous</a>
+                        {% else %}
+                        <span class="att-pager__step att-pager__step--off" aria-disabled="true"><span
+                                aria-hidden="true">&larr;</span> Previous</span>
+                        {% endif %}
+
+                        {% for item in page_items %}
+                        {% if item is none %}
+                        <span class="att-pager__gap" aria-hidden="true">&hellip;</span>
+                        {% elif item == data.page %}
+                        <span class="att-pager__num att-pager__num--current" aria-current="page">{{ item }}</span>
+                        {% else %}
+                        <a class="att-pager__num" href="{{ url_for('attempts.index', page=item, type=attempt_type) }}"
+                            aria-label="Page {{ item }}">{{ item }}</a>
+                        {% endif %}
+                        {% endfor %}
+
+                        {% if data.page < data.pages %} <a class="att-pager__step"
+                            href="{{ url_for('attempts.index', page=data.page + 1, type=attempt_type) }}" rel="next">
+                            Next <span aria-hidden="true">&rarr;</span></a>
+                            {% else %}
+                            <span class="att-pager__step att-pager__step--off" aria-disabled="true">Next <span
+                                    aria-hidden="true">&rarr;</span></span>
+                            {% endif %}
+                    </nav>
+                    {% endif %}
+                </div>
+
+                {% elif attempt_type %}
+                <p class="att-empty">
+                    No {{ 'single-number checks' if attempt_type == 'single' else 'range searches' }} yet.
+                    <a href="{{ url_for('attempts.index') }}">Show all attempts</a>
+                </p>
+
+                {% else %}
+                <p class="att-empty">
+                    Nothing here yet. Check a number or search a range and it will appear in this list.
+                    <a href="{{ url_for('checker.index') }}">Open the checker</a>
+                </p>
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+
+    <p class="att-hint">Scroll horizontally to see dates and filters <span aria-hidden="true">&rarr;</span></p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/attempts.js') }}"></script>
+{% endblock %}

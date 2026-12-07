@@ -1,0 +1,432 @@
+/* ==========================================================================
+     Breakpoints 
+     Desktop : 769px and up
+     Tablet  : 481px to 768px
+     Mobile  : 480px and below
+   ========================================================================== */
+
+.dash {
+    --dash-radius-lg: 16px;
+    --dash-accent-hover: color-mix(in srgb, var(--color-accent) 85%, var(--color-primary));
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-10) 48px 56px;
+}
+
+/* ---------- Intro ---------- */
+.dash-intro {
+    margin-bottom: var(--space-1);
+}
+
+.dash-title {
+    font-size: var(--text-title);
+    margin: 0 0 var(--space-1);
+}
+
+.dash-subtitle {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* ---------- Welcome banner ---------- */
+.dash-hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "title  number"
+        "text   number"
+        "action number";
+    column-gap: var(--space-7);
+    align-items: center;
+    background: var(--color-primary);
+    border-radius: var(--dash-radius-lg);
+    padding: var(--space-7);
+}
+
+.dash-hero__title {
+    grid-area: title;
+    color: var(--color-surface);
+    font-size: 1.75rem;
+    margin: 0 0 var(--space-4);
+}
+
+.dash-hero__number {
+    grid-area: number;
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+    padding-right: 7rem;
+}
+
+.dash-hero__text {
+    grid-area: text;
+    color: var(--color-bg);
+    margin: 0 0 var(--space-5);
+}
+
+.dash-hero__action {
+    grid-area: action;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: 48px;
+    padding: 0 var(--space-7);
+    background: var(--color-accent);
+    border-radius: var(--radius);
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: var(--text-label);
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.dash-hero__action:hover {
+    background: var(--dash-accent-hover);
+}
+
+.dash-hero__action:focus-visible {
+    outline-color: var(--color-surface);
+}
+
+/* ---------- Summary figures ---------- */
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.dash-stat,
+.dash-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.dash-stat {
+    padding: var(--space-5);
+}
+
+.dash-stat__label {
+    color: var(--color-text-muted);
+    font-size: var(--text-label);
+    margin: 0 0 var(--space-3);
+}
+
+.dash-stat__value {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 var(--space-4);
+}
+
+.dash-stat__note {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    margin: 0;
+}
+
+/* ---------- Lower row: discoveries + fact ---------- */
+.dash-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: stretch;
+}
+
+.dash-card {
+    padding: var(--space-5);
+}
+
+.dash-card__title {
+    font-size: var(--text-heading);
+    margin: 0 0 var(--space-5);
+}
+
+/* Discoveries table */
+.dash-table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.dash-table th,
+.dash-table td {
+    padding: var(--space-2) 0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.dash-table thead th {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    font-weight: 400;
+    padding-bottom: var(--space-3);
+}
+
+.dash-table tbody th {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: var(--text-body);
+    font-weight: 600;
+}
+
+.dash-table tbody td {
+    font-size: var(--text-label);
+    overflow-wrap: anywhere;
+}
+
+.dash-table th:nth-child(1) {
+    width: 24%;
+}
+
+.dash-table th:nth-child(2) {
+    width: 40%;
+}
+
+.dash-table sup,
+.dash-fact sup {
+    font-size: 0.7em;
+    line-height: 0;
+}
+
+.dash-table .fa-check {
+    font-size: 0.75em;
+    margin-left: 2px;
+}
+
+/* Did you know */
+.dash-fact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.dash-fact__label {
+    color: var(--color-text-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-3);
+    text-transform: uppercase;
+}
+
+.dash-fact__title {
+    font-size: 1.5rem;
+    margin: 0 0 var(--space-5);
+}
+
+.dash-fact__text {
+    margin: 0 0 var(--space-5);
+}
+
+.dash-fact__link {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: var(--text-label);
+    font-weight: 600;
+    margin-top: auto;
+}
+
+.dash-fact__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Narrower desktop
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .dash-lower {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ==========================================================================
+   Tablet (481px - 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .dash {
+        padding: var(--space-7) var(--space-7) var(--space-10);
+    }
+
+    .dash-hero {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "title  number"
+            "text   text"
+            "action action";
+        align-items: start;
+        padding: var(--space-7);
+    }
+
+    .dash-hero__title {
+        font-size: 1.5rem;
+        margin-bottom: var(--space-5);
+    }
+
+    .dash-hero__number {
+        font-size: 3.5rem;
+        padding-right: 5rem;
+    }
+
+    .dash-hero__text {
+        margin-top: var(--space-4);
+        margin-bottom: var(--space-5);
+    }
+
+    .dash-stat {
+        padding: var(--space-4);
+    }
+
+    .dash-stat__value {
+        font-size: 2rem;
+    }
+}
+
+/* ==========================================================================
+   Mobile (480px and below)
+   ========================================================================== */
+@media (max-width: 480px) {
+
+    /* Header: the mobile design shows the logo beside the menu button and
+       hides the breadcrumb and user chip. Done in CSS so base.html stays as is. */
+    .topbar {
+        background: transparent;
+        border-bottom: 0;
+    }
+
+    .breadcrumb,
+    .user-chip {
+        display: none;
+    }
+
+    .topbar-left::after {
+        color: var(--color-primary);
+        content: "A³ Lehman Education";
+        font-family: var(--font-heading);
+        font-size: var(--text-body);
+        font-weight: 600;
+    }
+
+    /* Page */
+    .dash {
+        padding: var(--space-3) var(--space-4) var(--space-7);
+    }
+
+    .dash-title {
+        font-size: 1.75rem;
+    }
+
+
+    .dash-hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "number"
+            "text"
+            "action";
+        padding: var(--space-5) var(--space-4);
+    }
+
+    .dash-hero__title {
+        font-size: 1.625rem;
+        margin-bottom: var(--space-3);
+    }
+
+    .dash-hero__number {
+        font-size: 2.25rem;
+        padding-right: 0;
+        margin-bottom: var(--space-3);
+    }
+
+    .dash-hero__text {
+        margin-top: 0;
+    }
+
+    .dash-hero__action {
+        justify-self: stretch;
+    }
+
+
+    .dash-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dash-stat {
+        padding: var(--space-4);
+    }
+
+    .dash-card {
+        padding: var(--space-4);
+    }
+
+    /* Discoveries */
+    .dash-table,
+    .dash-table tbody,
+    .dash-table tr,
+    .dash-table th,
+    .dash-table td {
+        display: block;
+        width: auto;
+    }
+
+    .dash-table thead tr {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-3);
+    }
+
+    .dash-table th:nth-child(1),
+    .dash-table th:nth-child(2) {
+        width: auto;
+    }
+
+    .dash-table thead th {
+        padding-bottom: var(--space-2);
+    }
+
+    .dash-table tbody tr {
+        padding: var(--space-2) 0;
+    }
+
+    .dash-table th,
+    .dash-table td {
+        padding: var(--space-1) 0;
+    }
+
+    .dash-table tbody td {
+        font-size: var(--text-label);
+    }
+
+    .dash-fact__title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dash-hero__action {
+        transition: none;
+    }
+}
+
+/* Empty state for "Your latest discoveries" */
+.dash-empty {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.dash-empty a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
