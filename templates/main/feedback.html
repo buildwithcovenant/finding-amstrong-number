@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Share your feedback{% endblock %}
+{% block breadcrumb %}Feedback{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/feedback.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Share your feedback</h1>
+    <p>Help make ArmstrongLab a little better for every curious mind.</p>
+</div>
+
+<div class="feedback-layout">
+    <div class="card feedback-form-card">
+        <h2>How's your experience?</h2>
+        <p class="form-subtitle">A quick note can make a big difference.</p>
+        
+        <form method="POST" action="{{ url_for('main.feedback') }}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Your name</label>
+                    <input type="text" name="name" class="form-control" value="{{ session.get('name') or session.get('username') }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input type="email" name="email" class="form-control" value="{{ session.get('email', '') }}" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Your rating</label>
+                <div class="star-rating">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star">☆</span>
+                </div>
+                <p class="rating-text">4 out of 5 · Really helpful</p>
+            </div>
+
+            <div class="form-group">
+                <label>Your message</label>
+                <textarea id="feedback-message" name="message" class="form-control" rows="4" placeholder="Tell us what you think..." maxlength="1000"></textarea>
+                <p id="char-count" class="char-count">0 / 1000 characters</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Submit feedback</button>
+        </form>
+    </div>
+
+    <div class="feedback-sidebar">
+        <div class="card dark-banner">
+            <h2>Built for learners.<br>Shaped by you.</h2>
+            <p>Tell us what clicked, what didn't, and what you'd like to explore next.</p>
+            <p class="highlight-text">Every voice counts.</p>
+        </div>
+        
+        <div class="card success-card">
+            <div class="success-icon">✓</div>
+            <h3>Thanks for sharing!</h3>
+            <p>Your feedback has been received.<br>You're helping the lab grow.</p>
+            <p class="success-label">AFTER SUBMIT / SUCCESS STATE</p>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    const messageBox = document.getElementById('feedback-message');
+    const charCount = document.getElementById('char-count');
+
+    if (messageBox && charCount) {
+        messageBox.addEventListener('input', function() {
+            const currentLength = this.value.length;
+            charCount.textContent = currentLength + ' / 1000 characters';
+        });
+    }
+</script>
+{% endblock %}
+{% endblock %}

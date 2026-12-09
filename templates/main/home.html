@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Discover Armstrong Numbers{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block public_content %}
+<section class="hero-section">
+    <div class="hero-text">
+        <p class="hero-subtitle">A LITTLE MATH. A LOT OF DISCOVERY.</p>
+        <h1>Discover<br>Armstrong Numbers</h1>
+        <p class="hero-desc">Small digits. Surprising possibilities. Explore the numbers that are equal to the sum of their own powered digits.</p>
+        <a href="{{ url_for('checker.index') }}" class="btn btn-primary">Try the checker &rarr;</a>
+        <p class="hero-note">Free to explore. Made for curious minds.</p>
+    </div>
+    
+    <div class="hero-card card">
+        <p class="card-label">EXPERIMENT 001</p>
+        <div class="number-blocks">
+            <div class="num-block block-orange">1</div>
+            <div class="num-block block-green">5</div>
+            <div class="num-block block-red">3</div>
+        </div>
+        <div class="math-equation">
+            <p class="equation-bold">1&sup3; + 5&sup3; + 3&sup3;</p>
+            <p class="equation-light">1 + 125 + 27 = 153</p>
+        </div>
+    </div>
+</section>
+
+<section class="idea-section">
+    <div class="card idea-card">
+        <div class="idea-header">
+            <p class="section-label">01 / THE IDEA</p>
+            <h2>What is an<br>Armstrong number?</h2>
+        </div>
+        <div class="idea-content">
+            <p>A number that equals the sum of its digits, each raised to the power of the total number of digits.</p>
+            <div class="idea-examples">
+                <p>153 has 3 digits &rarr; use the power of 3.</p>
+                <p>1634 has 4 digits &rarr; use the power of 4.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="steps-section">
+    <h2 class="section-heading">Three steps. One lovely pattern.</h2>
+    <div class="steps-grid">
+        <div class="card step-card">
+            <p class="step-number">01</p>
+            <h3>Split the digits</h3>
+            <p>Break 153 into 1, 5 and 3.</p>
+        </div>
+        <div class="card step-card">
+            <p class="step-number">02</p>
+            <h3>Raise the power</h3>
+            <p>Three digits? Cube each one.</p>
+        </div>
+        <div class="card step-card">
+            <p class="step-number">03</p>
+            <h3>Add & compare</h3>
+            <p>If the sum is 153, it's a match!</p>
+        </div>
+    </div>
+</section>
+
+<section class="numbers-section">
+    <h2 class="section-heading">Meet the numbers</h2>
+    <p class="section-subheading">Each one has a pattern waiting to be discovered.</p>
+    <div class="numbers-grid">
+        <div class="card number-card">
+            <h3>153</h3>
+            <p class="math-small">1&sup3; + 5&sup3; + 3&sup3;</p>
+            <p class="check-text">Armstrong number &check;</p>
+        </div>
+        <div class="card number-card">
+            <h3>370</h3>
+            <p class="math-small">3&sup3; + 7&sup3; + 0&sup3;</p>
+            <p class="check-text">Armstrong number &check;</p>
+        </div>
+        <div class="card number-card">
+            <h3>371</h3>
+            <p class="math-small">3&sup3; + 7&sup3; + 1&sup3;</p>
+            <p class="check-text">Armstrong number &check;</p>
+        </div>
+        <div class="card number-card">
+            <h3>407</h3>
+            <p class="math-small">4&sup3; + 0&sup3; + 7&sup3;</p>
+            <p class="check-text">Armstrong number &check;</p>
+        </div>
+        <div class="card number-card">
+            <h3>1634</h3>
+            <p class="math-small">1<sup>4</sup> + 6<sup>4</sup> + 3<sup>4</sup> + 4<sup>4</sup></p>
+            <p class="check-text">Armstrong number &check;</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Ready to find your own?</h2>
+        <p>Check one number or explore an entire range.</p>
+    </div>
+    <a href="{{ url_for('checker.index') }}" class="btn btn-accent">Open the checker &rarr;</a>
+</section>
+{% endblock %}
+{% block footer %}
+<footer class="custom-footer">
+    <div class="footer-logo">A³ ArmstrongLab</div>
+    <div class="footer-links">
+        <span>Learn by exploring.</span>
+        <span>·</span>
+        <a href="{{ url_for('main.contact') }}">Contact</a>
+        <span>·</span>
+        <span>© 2025 ArmstrongLab</span>
+    </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us{% endblock %}
+{% block breadcrumb %}Contact{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Contact us</h1>
+    <p>Questions, ideas, or a little math mystery? I'm glad you're here.</p>
+</div>
+
+<div class="contact-grid">
+    <div class="card contact-info-card">
+        <h2>Let's talk</h2>
+        
+        <div class="info-block">
+            <div class="info-icon">✉</div>
+            <div>
+                <h3>Email</h3>
+                <p>hello@armstronglab.example</p>
+            </div>
+        </div>
+
+        <div class="info-block">
+            <div class="info-icon">◎</div>
+            <div>
+                <h3>Visit the lab</h3>
+                <p>123 Discovery Lane<br>San Francisco, CA 94107<br>United States</p>
+            </div>
+        </div>
+
+        <div class="info-block">
+            <div class="info-icon">✆</div>
+            <div>
+                <h3>Call us</h3>
+                <p>+1 415 555 0123</p>
+            </div>
+        </div>
+
+        <p class="hours">Monday–Friday · 9:00 AM–5:00 PM PT</p>
+        <p class="disclaimer">Example contact details for this concept.</p>
+    </div>
+
+    <div class="map-area">
+        <div class="map-card">
+            <div class="map-icon">⊕</div>
+            <h3>Find us at the lab</h3>
+            <p>Map placeholder · San Francisco</p>
+        </div>
+    </div>
+</div>
+
+<div class="card dark-banner full-width-banner">
+    <h2>Learning together is better.</h2>
+    <p>Have feedback? Share it from your workspace.</p>
+</div>
+{% endblock %}

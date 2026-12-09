@@ -1,0 +1,252 @@
+main.content {
+    padding: 40px 50px !important;
+}
+
+.page-header {
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.page-header p {
+    color: var(--color-text-muted);
+    font-size: 16px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.contact-info-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.contact-info-card h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: var(--color-primary);
+}
+
+.info-block {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.info-icon {
+    font-size: 20px;
+    color: var(--color-primary);
+    margin-top: 2px;
+    width: 24px;
+}
+
+.info-block h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-block p {
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.hours {
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+    padding-top: 20px;
+}
+
+.disclaimer {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    margin-top: 10px;
+}
+
+.map-area {
+    background-color: var(--color-bg);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    border: 1px solid var(--color-border);
+    /* Subtle grid pattern like a map */
+    background-image: 
+        linear-gradient(var(--color-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.map-card {
+    background: var(--color-surface);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--color-border);
+    max-width: 250px;
+}
+
+.map-icon {
+    font-size: 24px;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.map-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+}
+
+.map-card p {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.full-width-banner {
+    background-color: var(--color-primary) !important;
+    color: var(--color-surface) !important;
+    border: none !important;
+    padding: 40px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.full-width-banner h2 {
+    color: var(--color-surface) !important;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.full-width-banner p {
+    color: var(--color-bg) !important;
+    opacity: 0.8;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* --- RESPONSIVE CONTACT --- */
+/* --- RESPONSIVE CONTACT (FINAL FIX) --- */
+@media (max-width: 768px) {
+    /* 1. Fix the main container padding */
+    main.content {
+        padding: 15px !important;
+    }
+
+    /* 2. Fix the Topbar */
+    .topbar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px;
+        padding: 15px;
+        min-height: auto;
+    }
+
+    .user-chip {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    /* 3. Fix Page Header */
+    .page-header h1 {
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .page-header p {
+        font-size: 14px;
+    }
+
+    /* 4. Fix the Grid and Cards */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact-info-card {
+        padding: 20px !important;
+        overflow: hidden; /* This stops text from spilling out */
+        box-sizing: border-box;
+    }
+
+    .contact-info-card h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .info-block h3 {
+        font-size: 12px; /* Smaller labels */
+    }
+
+    .info-block p {
+        font-size: 14px; /* Smaller details */
+    }
+
+    .hours, .disclaimer {
+        font-size: 12px;
+        margin-top: 15px;
+        padding-top: 15px;
+    }
+
+    /* 5. Fix the Map */
+    .map-area {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 200px;
+        padding: 10px;
+    }
+
+    .map-card {
+        padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .map-card h3 {
+        font-size: 16px;
+    }
+
+    /* 6. Fix the Huge Dark Banner */
+    .full-width-banner {
+        padding: 25px 20px !important;
+        text-align: center;
+        gap: 10px;
+        box-sizing: border-box;
+    }
+
+    .full-width-banner h2 {
+        font-size: 18px !important; /* Much smaller */
+        line-height: 1.3;
+        margin-bottom: 5px;
+    }
+
+    .full-width-banner p {
+        font-size: 13px !important; /* Much smaller */
+    }
+}
