@@ -6,6 +6,8 @@ SUPERSCRIPT = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 
 def is_armstrong(n):
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+        return False
     digits = [int(d) for d in str(n)]
     power = len(digits)
     return sum(d ** power for d in digits) == n
@@ -17,6 +19,8 @@ def find_armstrong(min_value, max_value):
 
 def armstrong_working(n):
     """Returns (power, '1³ + 5³ + 3³ = 1 + 125 + 27 = 153')"""
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+        return 0, "0"
     digits = [int(d) for d in str(n)]
     power = len(digits)
     powered = [d ** power for d in digits]

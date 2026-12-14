@@ -33,13 +33,14 @@
             <div class="form-group">
                 <label>Your rating</label>
                 <div class="star-rating">
-                    <span class="star filled">★</span>
-                    <span class="star filled">★</span>
-                    <span class="star filled">★</span>
-                    <span class="star filled">★</span>
-                    <span class="star">☆</span>
+                    <input type="hidden" id="feedback-rating" name="rating" value="4">
+                    {% for rating in range(1, 6) %}
+                    <button type="button" class="star {% if rating <= 4 %}filled{% endif %}" data-rating="{{ rating }}" aria-label="{{ rating }} out of 5">
+                        {% if rating <= 4 %}★{% else %}☆{% endif %}
+                    </button>
+                    {% endfor %}
                 </div>
-                <p class="rating-text">4 out of 5 · Really helpful</p>
+                <p class="rating-text" id="rating-text">4 out of 5 · Really helpful</p>
             </div>
 
             <div class="form-group">
@@ -79,6 +80,22 @@
             charCount.textContent = currentLength + ' / 1000 characters';
         });
     }
+
+    const ratingInput = document.getElementById('feedback-rating');
+    const ratingText = document.getElementById('rating-text');
+    const ratingLabels = ['', 'Poor', 'Fair', 'Good', 'Really helpful', 'Excellent'];
+    document.querySelectorAll('.star[data-rating]').forEach((star) => {
+        star.addEventListener('click', () => {
+            const rating = Number(star.dataset.rating);
+            ratingInput.value = String(rating);
+            ratingText.textContent = `${rating} out of 5 · ${ratingLabels[rating]}`;
+            document.querySelectorAll('.star[data-rating]').forEach((item) => {
+                const active = Number(item.dataset.rating) <= rating;
+                item.classList.toggle('filled', active);
+                item.textContent = active ? '★' : '☆';
+            });
+        });
+    });
 </script>
 {% endblock %}
 {% endblock %}

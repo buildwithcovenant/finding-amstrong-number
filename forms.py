@@ -54,22 +54,3 @@ class RegisterForm(FlaskForm):
             conn.close()
         if row:
             raise ValidationError("An account with this email already exists.")
-
-
-class ForgotPasswordForm(FlaskForm):
-    email = StringField("Email address", validators=[
-        DataRequired(message="Please enter your email address."),
-        Email(message="Enter a valid email address."),
-    ])
-
-
-class ResetPasswordForm(FlaskForm):
-    password = PasswordField("New password", validators=[
-        DataRequired(message="Please create a password."),
-        Length(min=8, message="Password must be at least 8 characters long."),
-    ])
-
-    confirm_password = PasswordField("Confirm new password", validators=[
-        DataRequired(message="Please confirm your password."),
-        EqualTo("password", message="Passwords do not match."),
-    ])

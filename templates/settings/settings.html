@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings{% endblock %}
+{% block breadcrumb %}Workspace / Settings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Settings</h1>
+    <p>Review your account details.</p>
+</div>
+<div class="card">
+    <p><strong>Username:</strong> {{ session.get('username') }}</p>
+    <p><strong>Name:</strong> {{ session.get('name') }}</p>
+</div>
+{% endblock %}
