@@ -16,7 +16,8 @@ class RegisterForm(FlaskForm):
 
     contact = StringField("Phone Number", validators=[
         DataRequired(message="Please enter your phone number."),
-        Regexp(r"^\+?[0-9_]+$", message="Enter a valid phone number with country code.")
+        Length(max=30, message="Phone number is too long."),
+        Regexp(r"^\+?[0-9][0-9 ()-]{5,24}$", message="Enter a valid phone number with country code.")
     ])
 
     username = StringField("Username", validators=[
@@ -37,8 +38,10 @@ class RegisterForm(FlaskForm):
 
     def validate_username(self, field):
         conn = get_db()
-        row = conn.execute("SELECT id FROM users WHERE username = ?", (field.data,)).fetchone()
-        conn.close()
+        try:
+            row = conn.execute("SELECT id FROM users WHERE username = ?", (field.data,)).fetchone()
+        finally:
+            conn.close()
         if row:
             raise ValidationError("This username is already taken.")
 
@@ -72,4 +75,60 @@ class ResetPasswordForm(FlaskForm):
     confirm_password = PasswordField("Confirm new password", validators=[
         DataRequired(message="Please confirm your password."),
         EqualTo("password", message="Passwords do not match."),
+    ])
+
+
+class ProfileSettingsForm(FlaskForm):
+    name = StringField("Full name", validators=[
+        DataRequired(message="Please enter your full name."),
+        Length(min=2, max=100, message="Name must be 2 to 100 characters."),
+    ])
+    email = StringField("Email address", validators=[
+        DataRequired(message="Please enter your email address."),
+        Email(message="Enter a valid email address."),
+        Length(max=254, message="Email address is too long."),
+    ])
+    contact = StringField("Phone number", validators=[
+        DataRequired(message="Please enter your phone number."),
+        Length(max=30, message="Phone number is too long."),
+        Regexp(
+            r"^\+?[0-9][0-9 ()-]{5,24}$",
+            message="Enter a valid phone number.",
+        ),
+    ])
+    username = StringField("Username", validators=[
+        DataRequired(message="Please choose a username."),
+        Length(min=3, max=20, message="Username must be 3 to 20 characters."),
+        Regexp(
+            r"^[A-Za-z0-9_]+$",
+            message="Use letters, numbers and underscores only.",
+        ),
+    ])
+
+
+class AddressForm(FlaskForm):
+    street = StringField("Street address", validators=[
+        DataRequired(message="Please enter a street address."),
+        Length(max=200, message="Street address is too long."),
+    ])
+    city = StringField("City", validators=[
+        DataRequired(message="Please enter a city."),
+        Length(max=100, message="City is too long."),
+    ])
+    state = StringField("State / region", validators=[
+        DataRequired(message="Please enter a state or region."),
+        Length(max=100, message="State or region is too long."),
+    ])
+    postal_code = StringField("Postal code", validators=[
+        Length(max=20, message="Postal code is too long."),
+    ])
+    country = StringField("Country", validators=[
+        DataRequired(message="Please enter a country."),
+        Length(max=100, message="Country is too long."),
+    ])
+
+
+class DeleteProfileForm(FlaskForm):
+    password = PasswordField("Confirm with your password", validators=[
+        DataRequired(message="Enter your password to delete your account."),
     ])

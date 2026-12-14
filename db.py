@@ -1,6 +1,7 @@
+import os
 import sqlite3
 
-DATABASE = "armstronglab.db"
+DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "armstronglab.db")
 
 def get_db():
     conn = sqlite3.connect(DATABASE)
