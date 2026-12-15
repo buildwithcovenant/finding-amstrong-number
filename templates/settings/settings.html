@@ -1,498 +1,136 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Settings · Tablet</title>
-  <style>
-    :root {
-      --bg-page: #f8f4ed;
-      --bg-surface: #ffffff;
-      --border-subtle: #e7e2d8;
-      --border-input: #dcd7cd;
-      --text-primary: #17221f;
-      --text-secondary: #6e6d68;
-      --text-muted: #8c8a84;
-      --accent-green: #0f332c;
-      --accent-green-hover: #17463d;
-      --accent-red: #d64541;
-      --accent-red-hover: #bf3834;
-      --avatar-amber: #f59e0b;
-      --radius-card: 14px;
-      --radius-control: 8px;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+{% extends 'base.html' %}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
+{% block title %}Settings{% endblock %}
+{% block breadcrumb %}Workspace / Settings{% endblock %}
 
-    .topbar {
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+{% endblock %}
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
+{% block content %}
 
-    .menu-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      border-radius: 6px;
-    }
+<div class="settings-page">
 
-    .menu-btn:hover {
-      background-color: var(--bg-page);
-    }
+    <header class="settings-heading">
+        <h1>Settings</h1>
+        <p>Manage your personal information and account.</p>
+    </header>
 
-    .breadcrumb {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background-color: var(--avatar-amber);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .user-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .user-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .user-role {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .page-container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 32px 24px 56px;
-    }
-
-    .page-header {
-      margin-bottom: 20px;
-    }
-
-    .page-title {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .page-subtitle {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .tabs-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
-      padding: 8px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text-primary);
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 10px 16px;
-      border-radius: var(--radius-control);
-      cursor: pointer;
-      text-align: center;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .tab-btn:hover:not(.active) {
-      background-color: var(--bg-page);
-    }
-
-    .tab-btn.active {
-      background-color: var(--accent-green);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 18px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px 20px;
-      margin-bottom: 22px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .field label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .field input {
-      width: 100%;
-      padding: 11px 14px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-input);
-      border-radius: var(--radius-control);
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .field input:focus {
-      border-color: var(--accent-green);
-      color: var(--text-primary);
-    }
-
-    .actions-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-
-    .btn-primary {
-      background-color: var(--accent-green);
-      color: #ffffff;
-      border: 1px solid var(--accent-green);
-      border-radius: var(--radius-control);
-      padding: 11px 18px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-green-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-input);
-      border-radius: var(--radius-control);
-      padding: 11px 18px;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--bg-page);
-    }
-
-    .status-note {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .btn-add-address {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-input);
-      border-radius: var(--radius-control);
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-add-address:hover {
-      background-color: var(--bg-page);
-    }
-
-    .address-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
-      padding: 20px 24px;
-      margin-bottom: 14px;
-    }
-
-    .address-heading {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .address-lines {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    .address-actions {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 12.5px;
-    }
-
-    .link-edit {
-      color: var(--text-primary);
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-    }
-
-    .link-edit:hover {
-      text-decoration: underline;
-    }
-
-    .link-delete {
-      color: var(--text-muted);
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-    }
-
-    .link-delete:hover {
-      color: var(--accent-red);
-    }
-
-    .danger-card {
-      margin-top: 20px;
-    }
-
-    .danger-description {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: -10px;
-      margin-bottom: 18px;
-    }
-
-    .btn-danger {
-      width: 100%;
-      background-color: var(--accent-red);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-control);
-      padding: 12px 18px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-danger:hover {
-      background-color: var(--accent-red-hover);
-    }
-
-    @media (max-width: 600px) {
-      .form-grid,
-      .actions-row {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="menu-btn" aria-label="Toggle navigation">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
-      <span class="breadcrumb">Workspace / Settings</span>
-    </div>
-
-    <div class="user-chip">
-      <div class="avatar" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" />
-        </svg>
-      </div>
-      <div class="user-meta">
-        <span class="user-name">{{ profile.full_name }}</span>
-        <span class="user-role">{{ profile.role }}</span>
-      </div>
-    </div>
-  </header>
-
-  <main class="page-container">
-    <div class="page-header">
-      <h1 class="page-title">Settings</h1>
-      <p class="page-subtitle">Make this little corner of the lab your own.</p>
-    </div>
-
-    <nav class="tabs-card" aria-label="Settings sections">
-      <button type="button" class="tab-btn active" onclick="selectTab(this, 'profile-section')">Profile</button>
-      <button type="button" class="tab-btn" onclick="selectTab(this, 'addresses-section')">Addresses</button>
-      <button type="button" class="tab-btn" onclick="selectTab(this, 'danger-section')">Delete Profile</button>
+    <nav class="settings-tabs">
+        <a href="#profile">Profile</a>
+        <a href="#addresses">Addresses</a>
+        <a href="#delete-profile">Delete Profile</a>
     </nav>
 
-    <section id="profile-section" class="card">
-      <h2 class="card-title">Personal details</h2>
-      <form method="POST" action="{{ url_for('settings.index') }}">
-        <div class="form-grid">
-          <div class="field">
-            <label for="full_name">Full name</label>
-            <input id="full_name" name="full_name" type="text" value="{{ profile.full_name }}" />
-          </div>
-          <div class="field">
-            <label for="email">Email address</label>
-            <input id="email" name="email" type="email" value="{{ profile.email }}" />
-          </div>
-          <div class="field">
-            <label for="phone">Phone number</label>
-            <input id="phone" name="phone" type="text" value="{{ profile.phone }}" />
-          </div>
-          <div class="field">
-            <label for="username">Username</label>
-            <input id="username" name="username" type="text" value="{{ profile.username }}" />
-          </div>
-        </div>
+    <!-- PROFILE -->
+    <section id="profile" class="settings-section">
+        <h2>Personal Details</h2>
 
-        <div class="actions-row">
-          <button type="submit" class="btn-primary">Save changes</button>
-          <button type="reset" class="btn-secondary">Cancel</button>
-        </div>
-        <p class="status-note" id="status-text">{{ status_message }}</p>
-      </form>
+        {% if profile_form.errors %}
+            <div class="settings-errors">
+                {% for errors in profile_form.errors.values() %}
+                    {% for error in errors %}<p>{{ error }}</p>{% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('settings.index') }}">
+            {{ profile_form.hidden_tag() }}
+
+            {% for field in [profile_form.name, profile_form.email,
+                             profile_form.contact, profile_form.username] %}
+                <div class="settings-field">
+                    {{ field.label }} {{ field(required=true) }}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="settings-button">Save Changes</button>
+        </form>
     </section>
 
-    <section id="addresses-section" aria-label="Addresses">
-      <div class="section-header">
-        <h2 class="section-title">Addresses</h2>
-        <button type="button" class="btn-add-address">+ Add address</button>
-      </div>
+    <!-- ADDRESSES -->
+    <section id="addresses" class="settings-section">
+        <h2>Addresses</h2>
 
-      {% for addr in addresses %}
-      <article class="address-card">
-        <h3 class="address-heading">{{ addr.label }}</h3>
-        <div class="address-lines">
-          <div>{{ addr.line1 }}</div>
-          <div>{{ addr.line2 }}</div>
-        </div>
-        <div class="address-actions">
-          <button type="button" class="link-edit">Edit address &rarr;</button>
-          <button type="button" class="link-delete">Delete</button>
-        </div>
-      </article>
-      {% endfor %}
+        <details>
+            <summary class="settings-button">+ Add Address</summary>
+            <form method="POST" action="{{ url_for('settings.add_address') }}">
+                {{ address_form.hidden_tag() }}
+
+                {% for field in [address_form.street, address_form.city,
+                    address_form.state, address_form.postal_code,
+                    address_form.country] %}
+                    <div class="settings-field">
+                        {{ field.label }} {{ field() }}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="settings-button">Save Address</button>
+            </form>
+        </details>
+
+        {% for address in addresses %}
+            <article class="address-card">
+                <h3>{{ address.street }}</h3>
+                <p>{{ address.city }}, {{ address.state }}
+                    {{ address.postal_code or '' }} {{ address.country }}</p>
+
+                <details>
+                    <summary>Edit Address</summary>
+                    <form method="POST"
+                        action="{{ url_for('settings.edit_address', address_id=address.id) }}">
+                        {{ address_form.hidden_tag() }}
+
+                        {% for field, value in [
+                            (address_form.street, address.street),
+                            (address_form.city, address.city),
+                            (address_form.state, address.state),
+                            (address_form.postal_code, address.postal_code or ''),
+                            (address_form.country, address.country)
+                        ] %}
+                            <div class="settings-field">
+                                {{ field.label }} {{ field(value=value) }}
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="settings-button">Update Address</button>
+                    </form>
+                </details>
+
+                <form method="POST"
+                    action="{{ url_for('settings.delete_address', address_id=address.id) }}">
+                    {{ address_form.hidden_tag() }}
+                    <button type="submit" class="text-button"
+                        onclick="return confirm('Delete this address?')">
+                        Delete Address
+                    </button>
+                </form>
+            </article>
+        {% else %}
+            <p>No saved addresses yet.</p>
+        {% endfor %}
     </section>
 
-    <section id="danger-section" class="card danger-card">
-      <h2 class="card-title">Delete profile</h2>
-      <p class="danger-description">Permanently delete your profile and saved attempts. This cannot be undone.</p>
-      <button type="button" class="btn-danger" onclick="confirmDelete()">Delete profile</button>
+    <!-- DELETE PROFILE -->
+    <section id="delete-profile" class="settings-section settings-danger">
+        <h2>Delete Profile</h2>
+        <p>Permanently delete your profile and saved attempts. This cannot be undone.</p>
+
+        <form method="POST" action="{{ url_for('settings.delete_profile') }}">
+            {{ delete_form.hidden_tag() }}
+            <div class="settings-field">
+                {{ delete_form.password.label }}
+                {{ delete_form.password(required=true, autocomplete='current-password') }}
+            </div>
+
+            <button type="submit" class="settings-button settings-button--danger"
+                onclick="return confirm('Permanently delete your profile and saved attempts? This cannot be undone.')">
+                Delete Profile
+            </button>
+        </form>
     </section>
-  </main>
 
-  <script>
-    function selectTab(btn, targetId) {
-      document.querySelectorAll(".tab-btn").forEach((el) => el.classList.remove("active"));
-      btn.classList.add("active");
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
+</div>
 
-    function confirmDelete() {
-      if (confirm("Permanently delete your profile and saved attempts? This cannot be undone.")) {
-        alert("Profile deletion triggered.");
-      }
-    }
-  </script>
-</body>
-</html>
+{% endblock %}

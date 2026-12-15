@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 env/
 .env
+armstronglab-local-backup.db
+armstronglab-remote-backup.db
