@@ -141,6 +141,7 @@ button{
 }
 
 .main-area { flex: 1; margin-left: 250px; min-width: 0; }
+.main-area.is-collapsed { margin-left: 0; }
 
 .sidebar{
   width: 250px;
@@ -156,6 +157,11 @@ button{
   overflow-y: auto;
   padding: var(--space-3);
   scrollbar-width: none;
+  transition: transform 0.2s ease;
+}
+
+.sidebar.is-collapsed {
+  transform: translateX(-100%);
 }
 
 .sidebar::-webkit-scrollbar{
@@ -302,12 +308,13 @@ button{
 }
 
 .menu-toggle {
-  display: none;
+  display: block;
   background: none;
   border: none;
   color: var(--color-primary);
   cursor: pointer;
   font-size: var(--text-heading);
+  line-height: 1;
   padding: var(--space-1);
 }
 
@@ -324,12 +331,17 @@ button{
   .sidebar {
     display: none;
     position: static;
+    transform: none;
     width: 100%;
     height: auto;
   }
 
   .sidebar.is-open {
     display: flex;
+  }
+
+  .sidebar.is-collapsed {
+    transform: none;
   }
 
   .sidebar-nav {
@@ -349,13 +361,13 @@ button{
     margin-left: 0;
   }
 
+  .main-area.is-collapsed {
+    margin-left: 0;
+  }
+
   .topbar {
     flex-wrap: wrap;
     gap: var(--space-2);
-  }
-
-  .menu-toggle {
-    display: block;
   }
 
   .navbar {
