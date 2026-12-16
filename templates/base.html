@@ -50,7 +50,7 @@
             <!-- REUSABLE: header (breadcrumb left, user right) -->
             <header class="topbar">
                 <div class="topbar-left">
-                    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+                    <button class="menu-toggle{% if request.blueprint == 'settings' %} settings-menu-toggle{% endif %}" id="menuToggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
                     <span class="breadcrumb">{% block breadcrumb %}Workspace{% endblock %}</span>
                 </div>
 

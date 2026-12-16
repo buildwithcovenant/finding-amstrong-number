@@ -1,4 +1,3 @@
-import os
 from functools import wraps
 
 from flask import (
@@ -13,7 +12,9 @@ from flask import (
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from db import get_db
-from forms import RegisterForm
+from forms import (
+    RegisterForm,
+)
 
 auth_bp = Blueprint("auth", __name__)
 

@@ -3,6 +3,13 @@
   gap: var(--space-4);
   margin: 0 auto;
   max-width: 860px;
+  padding: var(--space-10) 48px 56px;
+}
+
+@media (min-width: 769px) {
+  .menu-toggle.settings-menu-toggle {
+    display: none;
+  }
 }
 
 .settings-heading h1 {
@@ -265,5 +272,17 @@
 
   .settings-section-heading {
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .settings-page {
+    padding: var(--space-7) var(--space-7) var(--space-10);
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-page {
+    padding: var(--space-3) var(--space-4) var(--space-7);
   }
 }

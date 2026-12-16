@@ -56,13 +56,8 @@ def init_db():
             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
         );
 
-        CREATE TABLE IF NOT EXISTS password_reset_tokens(
-            user_id INTEGER PRIMARY KEY,
-            token_hash TEXT NOT NULL UNIQUE,
-            expires_at INTEGER NOT NULL,
-            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-        );
     """)
+    conn.execute("DROP TABLE IF EXISTS password_reset_tokens")
     conn.commit()
     conn.close()
 

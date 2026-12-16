@@ -16,13 +16,13 @@ load_dotenv()
 
 def create_app():
     app = Flask(__name__)
+    app.config["TEMPLATES_AUTO_RELOAD"] = True
 
     app.secret_key = (
         os.environ.get("SECRET_KEY")
         or os.environ.get("FLASK_SECRET_KEY")
         or "development-only-change-me"
     )
-
     init_db()
 
     app.register_blueprint(main_bp)

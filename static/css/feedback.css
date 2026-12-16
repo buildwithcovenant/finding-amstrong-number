@@ -89,14 +89,45 @@ main.content {
 }
 
 .star-rating {
-    font-size: 24px;
-    margin-bottom: 5px;
+    font-size: 30px;
+    margin-bottom: 8px;
     display: flex;
-    gap: 5px;
+    gap: 8px;
 }
 
-.star.filled { color: var(--color-accent); }
-.star { color: var(--color-border); }
+.star {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: #C9C1B3;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease,
+        border-color 0.18s ease, transform 0.18s ease;
+}
+
+.star.filled {
+    color: #FFFFFF;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.star:hover,
+.star:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+    outline: none;
+}
+
+.star:focus-visible {
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.25);
+}
 
 .rating-text {
     font-size: 13px;
